@@ -61,6 +61,13 @@ Box AI responses include citations — surface them when possible so the user ca
 
 ## MCP
 
+Box AI in Cursor is these MCP tools — not a model in the Cursor model picker.
+They appear only after the Box MCP server at `https://mcp.box.com` is
+OAuth-connected. Cloud Agents started from GitHub need that connection in
+[cursor.com/agents](https://cursor.com/agents) (**+** → **MCP Servers** →
+**Add MCP**), with Box app scope `ai.readwrite`. See
+`references/auth-and-setup.md`.
+
 ### Tools
 
 - Q&A: `ai_qa_single_file`, `ai_qa_multi_file`, `ai_qa_hub`

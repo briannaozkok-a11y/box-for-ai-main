@@ -23,7 +23,7 @@ The root `plugin.json` and `mcp.json` follow the [Agent Plugins v1.0.0 specifica
 | Platform | Setup guide |
 |---|---|
 | Codex | [`.codex-plugin/README.md`](.codex-plugin/README.md) |
-| Cursor | [`.cursor-plugin/README.md`](.cursor-plugin/README.md) |
+| Cursor | [`.cursor-plugin/README.md`](.cursor-plugin/README.md) (desktop editor **and** Cloud Agents on GitHub) |
 | Claude Code | [`.claude-plugin/README.md`](.claude-plugin/README.md) |
 | Kiro | [Install as a Kiro Power](#kiro-power) |
 

@@ -76,10 +76,12 @@ Box MCP tools are not appearing in the session, or MCP calls fail with auth erro
 
 - For clients configured with explicit OAuth credentials, `CLIENT_ID` or `CLIENT_SECRET` is missing or incorrect. Verify the client-specific config without asking the user to paste credentials into the conversation.
 - For marketplace-managed connections, use the client's authenticate or reconnect action instead of expecting credentials in its config.
-- The Box OAuth 2.0 app is missing the platform's redirect URI (for example, `cursor://anysphere.cursor-mcp/oauth/callback` for Cursor)
-- For clients configured with explicit OAuth credentials, the MCP config has stale or malformed values — re-copy them from the Box Developer Console
+- The Box OAuth 2.0 app is missing the redirect URI for the **surface in use**. Cursor desktop needs `cursor://anysphere.cursor-mcp/oauth/callback` and/or `http://localhost:8787/callback`. Cursor Cloud Agents (including GitHub-started runs) need `https://www.cursor.com/agents/mcp/oauth/callback`. A desktop-only URI causes Cloud Agent OAuth to fail with an invalid-redirect error, and Box AI tools never appear.
+- For Cloud Agents, the Box MCP server was never added in [cursor.com/agents](https://cursor.com/agents) (**+** → **MCP Servers** → **Add MCP** → `https://mcp.box.com`). Desktop `~/.cursor/mcp.json` is not used by Cloud Agents.
+- Box AI tools (`ai_qa_*`, `ai_extract_*`, `ask_agent`) are missing because the OAuth app lacks the `ai.readwrite` scope, even if content tools work.
+- For clients configured with explicit OAuth credentials, the MCP config has stale or malformed values — re-copy them from the Box Developer Console or Admin Console integration credentials
 - Third-party plugins are not enabled in the platform settings
-- The editor was not restarted after making auth changes — MCP connections are established at startup
+- The editor was not restarted — or a new Cloud Agent was not started — after making auth changes. MCP connections are established at startup
 - The Box admin has not enabled the MCP server integration in the [Admin Console](https://developer.box.com/guides/authorization/)
 
 **Quick diagnostic:** If other MCP servers work but Box does not, the issue is Box-specific auth. If no MCP servers work, the issue is platform configuration.
